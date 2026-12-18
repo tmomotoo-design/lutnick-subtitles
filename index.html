@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>盧特尼克參議院聽證會｜中英雙語字幕練習</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --primary: #1e3a5f;
+    --accent: #2563eb;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --highlight: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .btn.active {
+    background: #fff;
+    color: var(--primary);
+    border-color: #fff;
+    font-weight: 700;
+  }
+  .search-box {
+    flex: 1 1 140px;
+    min-width: 120px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    outline: none;
+  }
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 12px 48px 12px;
+  }
+  .meta-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .meta-card a {
+    color: var(--accent);
+    word-break: break-all;
+  }
+  details.vocab-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  details.vocab-box summary {
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .vocab-item {
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .vocab-item:first-of-type { margin-top: 8px; }
+  .vocab-term { font-weight: 700; color: var(--text); }
+  .vocab-desc { color: var(--muted); margin-top: 2px; }
+  .cue {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .cue-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .ts {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--primary);
+    background: var(--highlight);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .en {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    user-select: text;
+  }
+  .zh {
+    font-size: 14.5px;
+    color: #334155;
+    user-select: text;
+  }
+  body.hide-zh .zh { display: none; }
+  body.hide-en .en { display: none; }
+  .cue.hidden { display: none; }
+  mark {
+    background: #fef08a;
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>盧特尼克參議院聽證會｜中英雙語字幕</h1>
+  <div class="controls">
+    <button class="btn active" id="btnBoth" onclick="setMode('both')">中英對照</button>
+    <button class="btn" id="btnEnOnly" onclick="setMode('en')">盲聽練中文(藏中)</button>
+    <button class="btn" id="btnZhOnly" onclick="setMode('zh')">聽寫練英文(藏英)</button>
+    <input class="search-box" id="searchInput" type="search" placeholder="搜尋關鍵字 / 數字..." oninput="filterCues()">
+  </div>
+</header>
+
+<main>
+  <div class="meta-card">
+    <div><strong>來源：</strong>FULL STATEMENT: Lutnick Details $1.2T US Chip Investments,Intel Deal, Semiconductor Production |AC1E (DWS News)</div>
+    <div><strong>網址：</strong><a href="https://www.youtube.com/watch?v=NrHjC7ri74Q" target="_blank" rel="noopener">https://www.youtube.com/watch?v=NrHjC7ri74Q</a></div>
+    <div><strong>長度：</strong>2026-12-17 ／ 9 分 16 秒</div>
+  </div>
+
+  <details class="vocab-box">
+    <summary>聽力與跟讀關鍵詞彙（點開查看）</summary>
+    <div class="vocab-item"><div class="vocab-term">Cantor Fitzgerald</div><div class="vocab-desc">康托爾菲茨杰拉德（前東家，911 罹難者多）</div></div>
+    <div class="vocab-item"><div class="vocab-term">reshore / reshoring</div><div class="vocab-desc">供應鏈回流／製造回流</div></div>
+    <div class="vocab-item"><div class="vocab-term">Entity List</div><div class="vocab-desc">實體清單（BIS 出口管制）</div></div>
+    <div class="vocab-item"><div class="vocab-term">Know Your Customer (KYC)</div><div class="vocab-desc">認識你的客戶（審查與警示紅旗）</div></div>
+    <div class="vocab-item"><div class="vocab-term">is-informed letters</div><div class="vocab-desc">已獲知情函（個別通知禁運對象）</div></div>
+    <div class="vocab-item"><div class="vocab-term">end-use checks</div><div class="vocab-desc">最終用途查核（實地合規查驗）</div></div>
+  </details>
+
+  <div id="cueList">
+    <div class="cue"><div class="cue-top"><span class="ts">00:00:00</span></div><div class="en">Thank you, Mr. Chairman. Thank you, Ranking Member. Secretary Lutnick, would you please stand and raise your right hand to swear you in?</div><div class="zh">謝謝主席，謝謝首席議員。盧特尼克部長，請起立並舉起右手宣誓。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:00:13</span></div><div class="en">Do you solemnly swear that the testimony you will give before the Committee on Banking, Housing, and Urban Affairs of the United States Senate will be the truth, the whole truth, and nothing but the truth, so help you God?</div><div class="zh">你是否莊嚴宣誓，你在美國參議院銀行、住房與城市事務委員會所作的證詞將是真實、全部真實且毫無隱瞞的，願上帝幫助你？</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:00:25</span></div><div class="en">Thank you. Please be seated. Your written statement will be made a part of the record in its entirety; please keep your oral comments to five minutes. Secretary Lutnick, you are now recognized.</div><div class="zh">謝謝，請坐。你的書面聲明將全文列入紀錄；口頭陳述請控制在五分鐘內。盧特尼克部長，現在請發言。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:00:40</span></div><div class="en">Chairman Scott, Ranking Member Warren, and members of this committee: national security is personal to me.</div><div class="zh">史考特主席、華倫首席議員以及委員會各位成員：國家安全對我來說是切身相關的。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:00:46</span></div><div class="en">On September 11, 2001, terrorists murdered 658 of my friends and colleagues at my old firm, Cantor Fitzgerald.</div><div class="zh">2001 年 9 月 11 日，恐怖分子在我的前東家 Cantor Fitzgerald 殺害了 658 位朋友與同事。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:00:57</span></div><div class="en">My brother Gary was killed; he was 36. My best friend Doug was also killed; he was 39.</div><div class="zh">我的弟弟 Gary 罹難了，他當時 36 歲；我的摯友 Doug 也罹難了，他當時 39 歲。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:01:06</span></div><div class="en">My old firm was located on the 101st to the 105th floors of the World Trade Center, above where the first planes hit.</div><div class="zh">我以前的公司位在世貿中心的 101 到 105 樓，就在第一架飛機撞擊點的上方。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:01:13</span></div><div class="en">I'm alive today because I was taking my oldest son to his first day of kindergarten.</div><div class="zh">我今天還活著，是因為那天正送大兒子去上幼兒園的第一天。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:01:21</span></div><div class="en">I immediately went down to the burning towers, praying my people could escape, but they couldn't.</div><div class="zh">我立刻趕往燃燒的大樓，祈禱我的夥伴能逃出來，但他們沒能逃出。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:01:28</span></div><div class="en">I was standing at the doorway of One World Trade Center, grabbing people and asking them what floor they had come from, when Tower 2 collapsed—and I ran. I ran for my life.</div><div class="zh">當時我站在世貿一號大樓門口，拉住逃出來的人問他們是從哪一層下來的；就在二號大樓倒塌時，我拔腿狂奔，為了活命而跑。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:01:41</span></div><div class="en">There were 658 funerals over the next 40 days. Incredibly horrible.</div><div class="zh">接下來的 40 天裡有 658 場葬禮，慘烈得難以想像。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:01:48</span></div><div class="en">I want to be clear: I will not sit quietly while I am called soft on national security. I won't do it now, and I will not do it ever.</div><div class="zh">我要把話說清楚：在被指責對國安軟弱時，我不會默默坐著不吭聲；現在不會，以後也絕不會。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:01:58</span></div><div class="en">This administration inherited a dire situation. America had no strategic plan to produce our own pharmaceuticals, critical minerals, or advanced chips.</div><div class="zh">本屆政府接手的是嚴峻的局面。美國過去沒有戰略計畫來自行生產藥品、關鍵礦產或先進晶片。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:02:11</span></div><div class="en">Our steel and aluminum industries were dying, and we had become a country dependent on its adversaries for the essentials of our life.</div><div class="zh">我們的鋼鐵與鋁業正在凋零，美國成了在民生必需品上依賴對手的國家。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:02:21</span></div><div class="en">President Trump refused to accept the fate of a hostage, and he gave my Department of Commerce a mission: reshore America's critical supply chains and do it now, and make sure America is capable of standing on its own two feet without reliance on any foreign power.</div><div class="zh">川普總統拒絕接受當人質的命運，並交給商務部一項任務：立刻將美國關鍵供應鏈回流，確保美國能靠自己的雙腳站穩，不依賴任何外國勢力。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:02:38</span></div><div class="en">So here is what we've accomplished so far: more than $600 billion of pharmaceutical production is now being built in America.</div><div class="zh">以下是我們目前的成果：超過 6,000 億美元的製藥產能正在美國興建。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:02:47</span></div><div class="en">Our drugs will be made in America, and they will be safe and they will be secure.</div><div class="zh">我們的藥品將在美國製造，而且會安全、可靠。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:02:53</span></div><div class="en">We are increasing the production of American steel and aluminum, and energy is being produced at a pace that's never been seen before.</div><div class="zh">我們正在提高美國鋼鐵與鋁的產量，能源生產速度更是前所未見。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:03:02</span></div><div class="en">President Trump has launched a modern-day Manhattan Project driven by the Department of Commerce and the Department of War. We will break the chokehold that critical minerals and rare earth magnets have on our economy.</div><div class="zh">川普總統發動了由商務部與國防／戰爭部推動的現代版曼哈頓計畫。我們將打破關鍵礦產與稀土磁鐵對我國經濟的扼制。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:03:16</span></div><div class="en">On Inauguration Day 2025, the United States of America produced 2% of the advanced chips needed for our daily lives.</div><div class="zh">2025 年就職日當天，美國僅生產日常生活所需先進晶片的 2%。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:03:24</span></div><div class="en">Thanks to the leadership of President Trump and the hard work of my Commerce Department, we are now on track to produce between 40% and 50% of the advanced chips we need right here in America.</div><div class="zh">在川普總統的領導與商務部的努力下，我們現在有望直接在美國生產所需先進晶片的 40% 到 50%。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:03:37</span></div><div class="en">For example, Nvidia is an American company that designs the best chips in the world, but do you all know that we don't make them and they don't make them?</div><div class="zh">舉例來說，輝達是設計出世上最好晶片的美國公司，但各位知道嗎，我們不製造它們，輝達自己也不製造。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:03:45</span></div><div class="en">They rely almost entirely on the Taiwan Semiconductor Manufacturing Company, or TSMC, which makes its chips in Taiwan—which are 80 miles from mainland China and 8,000 miles from us.</div><div class="zh">它們幾乎完全仰賴台積電（TSMC），而台積電在距離中國大陸 80 英里、距離我們 8,000 英里的台灣製造晶片。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:04:00</span></div><div class="en">President Trump is set to change that dynamic. He announced that TSMC would invest $365 billion in America, Micron $300 billion, Intel $126 billion, Samsung $133 billion, and Taiwan bringing its full supply chain of $250 billion to America.</div><div class="zh">川普總統準備改變這個局勢。他宣布台積電將在美國投資 3,650 億美元、美光 3,000 億美元、英特爾 1,260 億美元、三星 1,330 億美元，台灣也將把 2,500 億美元的完整供應鏈帶到美國。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:04:18</span></div><div class="en">That's $1.2 trillion of domestic chip production with no taxpayer money. That is how we define, in the Trump administration, chip security.</div><div class="zh">這代表不花納稅人一分錢、高達 1.2 兆美元的本土晶片產能；這就是川普政府對晶片安全的定義。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:04:28</span></div><div class="en">The story of Intel is also fascinating. In an effort to revive Intel, the Biden administration promised them $10 billion of taxpayer money.</div><div class="zh">英特爾的故事也很耐人尋味。為了重振英特爾，拜登政府曾承諾給予 100 億美元的納稅人資金。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:04:37</span></div><div class="en">President Trump and I had a better idea: in August 2025, we converted $8.9 billion of those grants into a 9.9% stake in Intel for the American people.</div><div class="zh">川普總統和我想到更好的做法：2025 年 8 月，我們將其中 89 億美元補助轉換為美國人民持有的英特爾 9.9% 股權。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:04:47</span></div><div class="en">We helped Intel build its contract manufacturing business by bringing America's greatest chip engineers—Nvidia, Apple, and Elon Musk's xAI/Tesla—so $1.2 trillion in chip manufacturing, with a return from Intel just before the election of $50 billion.</div><div class="zh">我們透過引入美國最頂尖的晶片工程團隊——輝達、蘋果與馬斯克相關事業——協助英特爾建立晶圓代工業務，促成 1.2 兆美元晶片製造，且選前英特爾帶來的回報達 500 億美元。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:05:03</span></div><div class="en">MAGA is not just a slogan; it's a national security strategy. China is our most complex and consequential trading relationship.</div><div class="zh">讓美國再次偉大不只是口號，而是國安戰略。中國是我們最複雜、影響最深遠的貿易關係。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:05:11</span></div><div class="en">Before President Trump, no other president was willing to address the wildly unbalanced trade deficit that turbocharged their growth.</div><div class="zh">在川普總統之前，沒有其他總統願意正視那種大幅推升中國成長、嚴重失衡的貿易逆差。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:05:19</span></div><div class="en">We must negotiate hard; we must win the global race for advanced technology, but we must also not allow competition to turn into conflict.</div><div class="zh">我們必須強硬談判、贏得全球先進科技競賽，但也不能讓競爭演變成衝突。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:05:28</span></div><div class="en">Under President Trump, America will control our own destiny with domestic energy, critical minerals, pharmaceuticals, steel and aluminum, and $1.2 trillion of advanced chip manufacturing here in America.</div><div class="zh">在川普總統領導下，美國將憑藉本土能源、關鍵礦產、製藥、鋼鐵與鋁，以及在美 1.2 兆美元的先進晶片製造掌握自身命運。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:05:41</span></div><div class="en">This is what I came to Washington to do, and President Trump and his administration are making historic progress to do it. We will secure America's future.</div><div class="zh">這就是我來華府要做的事，川普總統與政府正取得歷史性進展；我們將確保美國的未來。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:05:51</span></div><div class="en">Thank you, Mr. Secretary. Before we enter into the question-and-answer portion of this hearing, I would like for you to—we're going to hear a lot, and the public will hear a lot about BIS.</div><div class="zh">謝謝部長。在進入聽證會問答前，我希望你——我們與大眾都會常聽到 BIS。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:06:06</span></div><div class="en">The public won't really appreciate what BIS is without explanation. I have asked you to take a few minutes—literally not few, a couple, I'm good with two minutes, two or less—to just explain what BIS is and the role that it plays.</div><div class="zh">沒有說明的話，大眾很難真正理解 BIS 是什麼。我請你花兩分鐘或更短的時間，說明 BIS 是什麼以及它扮演的角色。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:06:21</span></div><div class="en">Because I would imagine my questions, along with many other questions, will focus on the actions within BIS, and clearly that is still your responsibility.</div><div class="zh">因為我想我的問題以及許多其他問題，都會聚焦在 BIS 內部的作為，而這顯然仍在你的職責範圍內。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:06:30</span></div><div class="en">There are two principal divisions of BIS: there's Export Administration and Export Enforcement.</div><div class="zh">BIS 有兩個主要部門：出口管理署（Export Administration）與出口執法署（Export Enforcement）。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:06:37</span></div><div class="en">Export Administration writes the rules and processes about 35,000 license applications per year. These include AI chips, but they also include satellites, aerospace, chemicals, machine tools, and so many other products.</div><div class="zh">出口管理署負責制定規範，每年處理約 35,000 件許可申請，涵蓋 AI 晶片，也包括衛星、航太、化學品、工具機等眾多產品。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:06:53</span></div><div class="en">BIS has three primary tools to control exports under its law. Number one is the Entity List—it's a public list of companies to which exports are prohibited without a license.</div><div class="zh">依法規管制出口，BIS 有三大主要工具。第一是實體清單（Entity List），即未經許可禁止出口的公開企業名單。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:07:06</span></div><div class="en">Second is the Know Your Customer rules, something that this group is really going to be knowledgeable about. They are similar to the securities industry, where exporters must vet their customers and cannot proceed with an export if a red flag exists—and self-blinding, of course, as we all know, is not an option.</div><div class="zh">第二是認識你的客戶（KYC）規範，在座各位都很熟悉。類似證券業，出口商必須審查客戶，出現警示訊號就不得出口；當然，刻意裝作看不見絕非選項。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:07:25</span></div><div class="en">Third are 'is-informed' letters: these are private letters to individual companies telling them the name of a company they can't export to without a license.</div><div class="zh">第三是「已獲知情函」（is-informed letters），即寄給個別公司的私下通知，告知未經許可不得出口的對象名稱。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:07:36</span></div><div class="en">Each of these is the same thing; it goes to the same set of laws—that if you act on it, there's a prohibition without a license, and if you breach it, you are subject to criminal or civil liability. All three are the same.</div><div class="zh">這三者本質相同，都適用同一套法律：只要收到通知或列入規範，未經許可即屬禁止；違規者須承擔刑事或民事責任。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:07:49</span></div><div class="en">The other side is Export Enforcement. Think of them as the FBI of export controls.</div><div class="zh">另一邊是出口執法署，可以把他們看作出口管制領域的 FBI。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:07:55</span></div><div class="en">They develop intelligence, they conduct undercover investigations, they seize illegal shipments, they make arrests, they impose civil penalties, and they work with the Department of Justice to prosecute criminal cases.</div><div class="zh">他們蒐集情資、進行臥底調查、查扣非法出貨、執行逮捕、裁處民事罰款，並與司法部合作起訴刑事案件。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:08:08</span></div><div class="en">When I walked in the door, Export Administration and Export Enforcement were about the same headcount. So today we reduced the administration side and grew the enforcement side 50% to just under 300 people.</div><div class="zh">我上任時，出口管理與執法人員編制差不多；如今我們精簡行政端，將執法端擴充 50%，達到不到 300 人。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:08:21</span></div><div class="en">We write the toughest rules in the world, and we can always use more agents—the more we have, the higher the number of penalties we will impose.</div><div class="zh">我們制定全球最嚴格的規定，而且永遠需要更多探員；人手越多，開出的罰則就越多。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:08:30</span></div><div class="en">We do end-use checks, which are on-site verifications all over the world to ensure compliance. The work these men and women do every day is central to protecting American technological advantage and safeguarding our national security.</div><div class="zh">我們在全球執行最終用途查核（end-use checks），透過實地查驗確保合規。這些人員每天的工作，是維護美國技術優勢與國安的核心。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:08:42</span></div><div class="en">Thank you. I do have one small thing to tell you quickly: based on what I know, I expect Alice Huang and her associate Kang Wei to be eventually—and I think very soon—indicted.</div><div class="zh">謝謝。我還有一件小事想快速補充：依我所知，我預期 Alice Huang 與其同夥 Kang Wei 最終——而且我認為很快——會被起訴。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:08:56</span></div><div class="en">And these indictments demonstrate the investigative work of BIS and the prosecutorial work of the Department of Justice. I think these are coming very, very soon. Thank you.</div><div class="zh">這些起訴展現了 BIS 的調查工作與司法部的起訴能量，我認為很快就會出爐。謝謝。</div></div>
+    <div class="cue"><div class="cue-top"><span class="ts">00:09:07</span></div><div class="en">Today, before we get to the question and answer, the Ranking Member and I want to do...</div><div class="zh">今天在進入問答之前，首席議員和我想要先……</div></div>
+  </div>
+</main>
+
+<script>
+const rawCues = Array.from(document.querySelectorAll('.cue')).map(el => ({
+  el,
+  enEl: el.querySelector('.en'),
+  zhEl: el.querySelector('.zh'),
+  enOrig: el.querySelector('.en').textContent,
+  zhOrig: el.querySelector('.zh').textContent
+}));
+
+function setMode(mode) {
+  document.body.classList.remove('hide-zh', 'hide-en');
+  document.getElementById('btnBoth').classList.remove('active');
+  document.getElementById('btnEnOnly').classList.remove('active');
+  document.getElementById('btnZhOnly').classList.remove('active');
+  if (mode === 'en') {
+    document.body.classList.add('hide-zh');
+    document.getElementById('btnEnOnly').classList.add('active');
+  } else if (mode === 'zh') {
+    document.body.classList.add('hide-en');
+    document.getElementById('btnZhOnly').classList.add('active');
+  } else {
+    document.getElementById('btnBoth').classList.add('active');
+  }
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+}
+
+function highlight(text, q) {
+  if (!q) return text;
+  const re = new RegExp('(' + escapeRegExp(q) + ')', 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function filterCues() {
+  const q = document.getElementById('searchInput').value.trim();
+  const ql = q.toLowerCase();
+  rawCues.forEach(c => {
+    const match = !q || c.enOrig.toLowerCase().includes(ql) || c.zhOrig.toLowerCase().includes(ql);
+    c.el.classList.toggle('hidden', !match);
+    c.enEl.innerHTML = highlight(c.enOrig, q);
+    c.zhEl.innerHTML = highlight(c.zhOrig, q);
+  });
+}
+</script>
+</body>
+</html>
